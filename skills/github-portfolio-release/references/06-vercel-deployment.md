@@ -1,4 +1,4 @@
-# Phase 7 — Vercel deployment and live verification
+# Phase 6 — Vercel deployment and live verification
 
 **Mode:** production-impacting external action. Linking a production project, changing production environment variables, deploying to production, assigning domains, or changing DNS requires explicit approval immediately before execution.
 

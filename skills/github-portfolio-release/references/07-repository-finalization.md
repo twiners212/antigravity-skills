@@ -1,4 +1,4 @@
-# Phase 6 — GitHub repository finalization
+# Phase 7 — GitHub repository finalization
 
 **Mode:** inspect first; online repository settings and metadata changes require approval.
 
@@ -22,7 +22,7 @@ Make the GitHub repository easy to understand and credible as a professional por
 - Stack grouped by role, not an oversized collection of badges.
 - Setup, environment, run, test, and build instructions verified against the repository.
 - Architecture/structure overview proportional to project complexity.
-- Real screenshots or demo link only when available and approved.
+- Real screenshots or demo link only when available and approved (e.g., from a verified Phase 6 deployment). If Phase 6 was skipped or blocked, finalize without requiring a demo URL.
 - Known limitations or incomplete features where material.
 - Clear contact/contribution information only when the owner wants it.
 
@@ -41,7 +41,7 @@ Make the GitHub repository easy to understand and credible as a professional por
 
 ## Applying changes
 
-Prepare proposed metadata/content changes and identify whether each is local (README/docs) or remote (description/topics/branch/visibility/settings). Local documentation changes may be made within the authorized scope. Obtain approval before changing online repository settings or adding a license. For README changes, inspect and validate the diff before committing/pushing.
+Prepare proposed metadata/content changes and identify whether each is local (README/docs) or remote (description/topics/homepage URL/branch/visibility/settings). Local documentation changes may be made within the authorized scope. Obtain approval before changing online repository settings or adding a license. For README changes, inspect and validate the diff before committing/pushing; note that pushing documentation or asset updates to a branch connected to Vercel may trigger a new deployment unless skipped or ignored.
 
 ## Required report
 

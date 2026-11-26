@@ -2,7 +2,7 @@
 
 A stack-aware Agent Skill for safely preparing software projects for GitHub, deployment, and professional portfolio presentation.
 
-It combines ten phases: pre-push audit, repository cleanup, project organization, final validation, GitHub publishing, repository finalization, Vercel deployment, portfolio optimization, maintenance planning, and a final professional review.
+It combines ten phases: pre-push audit, repository cleanup, project organization, final validation, GitHub publishing, Vercel deployment, repository finalization, portfolio optimization, maintenance planning, and a final professional review.
 
 ## Design principles
 
@@ -26,8 +26,8 @@ github-portfolio-release/
     ├── 03-project-organization.md
     ├── 04-final-validation.md
     ├── 05-github-publishing.md
-    ├── 06-repository-finalization.md
-    ├── 07-vercel-deployment.md
+    ├── 06-vercel-deployment.md
+    ├── 07-repository-finalization.md
     ├── 08-portfolio-optimization.md
     ├── 09-maintenance-workflow.md
     ├── 10-professional-review.md

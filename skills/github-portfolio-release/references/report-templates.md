@@ -78,7 +78,7 @@ Before publishing, please approve this exact action:
 No remote repository, branch, or history will be overwritten without separate approval.
 ```
 
-## Phase 7 deployment approval preview
+## Phase 6 deployment approval preview
 
 ```markdown
 Before deployment, please approve:

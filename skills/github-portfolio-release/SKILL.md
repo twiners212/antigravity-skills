@@ -20,8 +20,8 @@ Run only the phase the user requested unless they explicitly ask for the full pi
 | 3. Organization | Improve structure and essential project documentation | `references/03-project-organization.md` |
 | 4. Final validation | Run appropriate install, test, build, and runtime checks | `references/04-final-validation.md` |
 | 5. GitHub publishing | Prepare Git and publish the selected project state | `references/05-github-publishing.md` |
-| 6. Repository finalization | Polish GitHub metadata and the repository landing page | `references/06-repository-finalization.md` |
-| 7. Vercel deployment | Connect, deploy, and verify a live deployment where supported | `references/07-vercel-deployment.md` |
+| 6. Vercel deployment | Connect, deploy, and verify a live deployment where supported | `references/06-vercel-deployment.md` |
+| 7. Repository finalization | Polish GitHub metadata and the repository landing page | `references/07-repository-finalization.md` |
 | 8. Portfolio optimization | Improve the public-facing project presentation | `references/08-portfolio-optimization.md` |
 | 9. Maintenance workflow | Define a sustainable solo-developer workflow | `references/09-maintenance-workflow.md` |
 | 10. Professional review | Assess the project as a recruiter, client, and developer | `references/10-professional-review.md` |
@@ -84,13 +84,13 @@ When explicitly requested, execute in this order:
 3. Project organization and documentation
 4. Final validation
 5. GitHub publishing
-6. Repository finalization
-7. Vercel deployment (only if suitable and authorized)
+6. Vercel deployment (only if suitable and authorized)
+7. Repository finalization
 8. Portfolio optimization
 9. Maintenance workflow
 10. Professional review
 
-Use phase handoffs: later phases consume earlier findings instead of repeating the same work. If phase 4 identifies application defects requiring deeper debugging, hand them to `software-quality-pipeline` (debugging and regression testing) or ask the user to run that skill. Do not silently turn this release skill into a broad application refactor. Before phases 5 and 7, pause for the required external-action approval. A failure or blocked phase does not justify skipping its safety gate.
+Use phase handoffs: later phases consume earlier findings instead of repeating the same work. If phase 4 identifies application defects requiring deeper debugging, hand them to `software-quality-pipeline` (debugging and regression testing) or ask the user to run that skill. Do not silently turn this release skill into a broad application refactor. Before phases 5 and 6, and before remote repository/settings changes in phase 7, pause for the required external-action approval. A failure or blocked phase does not justify skipping its safety gate.
 
 ## Completion standard
 
