@@ -50,7 +50,9 @@ Only after explicit approval:
 
 ### E. Verify the published result
 
-Confirm remote URL, branch, latest commit hash/message, repository visibility, default branch, README presence/rendering, and top-level file tree where supported. Ensure the pushed commit matches the reviewed local commit.
+Confirm remote URL, branch, latest commit hash/message, repository visibility, default branch, README presence/rendering, and top-level file tree where supported. Ensure the pushed commit matches the reviewed local commit. If GitHub Actions workflows exist, inspect the triggered run (`gh run list` / `gh run view --log-failed`) after pushing; do not treat `git push` exit `0` as CI passing, and surface any CI workflow/env parity failures with an offer to fix them.
+
+If the user approves publishing an initial GitHub Release (e.g., `v1.0.0`), create an annotated tag (`git tag -a v1.0.0 -m "..."`, `git push origin v1.0.0`), write release notes to a temporary markdown file, run `gh release create v1.0.0 --title "..." --notes-file <temp-file>`, delete the temporary file immediately, and verify clean `git status` + `gh release list`.
 
 ## Stop conditions
 

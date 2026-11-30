@@ -37,6 +37,8 @@ Use `references/report-templates.md` for consistent reports. Read only the refer
 3. Identify the current branch, remotes, uncommitted changes, staged changes, ignored files, and whether the repository is already published.
 4. Determine available capabilities: shell, GitHub CLI (`gh`), Vercel CLI, browser, test runner, and any relevant MCP/connector. Never pretend a missing capability was used.
 5. Reuse recent reports from `software-quality-pipeline` or other project audits when relevant. Check whether the code has changed since those reports; rerun only stale or necessary checks.
+6. Respect cross-platform shell ergonomics: on Windows PowerShell 5.1, do not use POSIX `&&` chaining (use `; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE };`), invoke `node` directly instead of `Start-Process pnpm` for background smoke servers, and check `git diff .gitignore` after running linking CLIs (such as `vercel link`) that can append `.env*`.
+7. Treat non-fatal Windows `.git/worktrees/*` `Permission denied` cleanup warnings during `git commit` or `git pull` as non-blocking only after verifying exit code `0`, `git status`, and `git log`.
 
 ### 2. Use explicit safety gates
 
@@ -73,7 +75,8 @@ Never use `git reset --hard`, `git clean -fdx`, force-push, broad recursive dele
 4. **Review the exact publish set.** Inspect staged paths and staged diff. Do not use `git add .` or `git add -A` blindly. Exclude secrets, local data, personal files, and unrelated changes.
 5. **Pause before external actions.** Get approval for repository creation/visibility, push, production environment changes, and deployment.
 6. **Verify the result.** Confirm remote branch/commit and test the actual deployed site where tools allow. Report what was and was not verified.
-7. **Finish with handoff.** Provide status, evidence, changes, unresolved risks, and the next action. Do not continue into another phase unless requested or explicitly included in an approved full-pipeline run.
+7. **Finish with handoff.** Provide status, evidence, changes, actionable gaps, accepted limitations, and the next action. Do not continue into another phase unless requested or explicitly included in an approved full-pipeline run.
+8. **Triage risks before advancing.** Separate *actionable fixes* (CI workflow parity, `.gitignore` pollution, missing screenshots, demo-mode config, stale links) from *accepted/external limits* (missing local tools, intentionally deferred checks). Offer to fix actionable blockers in the active phase instead of carrying avoidable risks into later phases.
 
 ## Full-pipeline sequence
 
@@ -100,7 +103,7 @@ A phase is complete only when its report states:
 - **Scope:** project, branch, environment, and checks/actions actually performed.
 - **Evidence:** concise command/output summaries and relevant paths.
 - **Changes:** files created, modified, moved, or deleted; or `None`.
-- **Risks:** confirmed issues, confidence, severity, and impact.
+- **Actionable gaps & accepted limitations:** concrete fixable issues vs. confirmed external/scope boundaries.
 - **Handoff:** the next recommended phase or the reason to stop.
 
 For final review, provide evidence-based category scores using the rubric in `10-professional-review.md`. Scores are directional assessments, not objective industry certification.

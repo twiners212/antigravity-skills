@@ -15,7 +15,7 @@ A practical default:
 3. Run the narrowest relevant check while developing; before merging/pushing to the production branch, run typecheck/lint/tests/build as configured.
 4. Review `git diff`, `git status`, and staged paths before committing.
 5. Use clear commit messages that describe one logical change.
-6. Push and verify CI/preview deployment. Promote to production only after checking the target branch, environment, and live behavior.
+6. Push and verify CI/preview deployment. Promote to production only after checking the target branch, environment, and live behavior. For ongoing PR-gated updates after the initial release, use `github-verified-pr-update` (including a SemVer bump in `package.json` + `CHANGELOG.md` and annotated tag/GitHub Release when shipping a new version).
 7. Keep a short `progress_report.md` or issue list only if it remains current and useful.
 
 Do not impose GitFlow or create `develop`, `release`, and hotfix branches for a solo project unless there is a real release-management need.

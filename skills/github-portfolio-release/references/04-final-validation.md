@@ -30,6 +30,10 @@ Use available scripts and tooling, typically:
 
 Run checks in an efficient order: inexpensive static checks first, then tests/build, then runtime/browser checks. Do not report a check as passed if it was skipped or only inferred.
 
+- Where unit tests exist, verify they can execute without `.env.local` or a live database (simulating a clean CI `verify` job).
+- When integration tests and browser E2E tests share a database, run them **sequentially** (never concurrently) to prevent seed-count or state collisions.
+- If a full integration suite hits a single timeout under remote pooler or network load, rerun that test file in isolation to distinguish transient load contention from a deterministic defect, and report both outcomes honestly.
+
 ### C. Inspect release-relevant behavior
 
 - Confirm critical pages/routes load and primary workflows can be exercised.
