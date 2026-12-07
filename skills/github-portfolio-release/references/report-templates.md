@@ -39,9 +39,11 @@ Use the smallest template that fully communicates the result. Replace every plac
 
 ## Repository hygiene
 - Secret exposure (working tree):
-- Secret exposure (history):
+- Secret exposure (full git history):
+- PII / local path scan:
 - Generated/local files:
 - Large/private assets:
+- License & dependency compatibility:
 - Missing docs/config:
 
 ## Release blockers
@@ -67,13 +69,13 @@ Use the smallest template that fully communicates the result. Replace every plac
 ```markdown
 Before publishing, please approve this exact action:
 - GitHub owner/repository:
-- Visibility: public/private
+- Visibility: public/private (if public: LICENSE verified + dependency/asset license check + explicit public approval)
 - Branch:
 - Remote: create new / use existing [URL]
 - Commit to publish: [hash/message or pending commit]
 - Files included: [staged path list]
 - Files explicitly excluded:
-- Known secret/history concerns:
+- Known secret/history or PII/local-path concerns:
 
 No remote repository, branch, or history will be overwritten without separate approval.
 ```

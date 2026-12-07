@@ -14,7 +14,11 @@ Publish only the intended, reviewed project state to the intended GitHub reposit
 2. Confirm whether this is a new repository or an existing remote. If a remote exists, inspect its URL/owner/repository and current branch relationship before changing anything.
 3. Check `gh --version` and `gh auth status` when GitHub CLI is available. Do not ask the user to paste tokens or secrets into chat or terminal logs.
 4. Identify the intended repository name, owner/account, visibility (`public` or `private`), default branch, and project description. Do not infer that a portfolio project must be public.
-5. Check for secret exposure in the current tree and Git history. If a secret was committed, stop publication and recommend revoke/rotate. Do not treat `.gitignore` as retroactive protection.
+5. **Full Git History Secret Scan & PII/Local Path Gate:** verify a full Git commit history secret scan (not only the working tree) and PII/local-path scrub (`C:\Users\...`, `/Users/...`, `/home/...`, personal emails, internal URLs, real user data in docs/code/comments/screenshots) have passed. If a secret was committed anywhere in history, stop publication immediately and recommend revoke/rotate first. Do not treat `.gitignore` as retroactive protection.
+6. **Visibility & License Gate (required before any `public` repository creation or visibility switch):**
+   - Verify a valid `LICENSE` file exists on disk and aligns with project manifests and README claims (never auto-add a license without the owner's explicit choice).
+   - Verify dependency and third-party asset license compatibility has been checked for public distribution.
+   - Require explicit user confirmation specifically approving `public` visibility.
 
 ### B. Prepare the publish set
 
@@ -36,9 +40,10 @@ Publish only the intended, reviewed project state to the intended GitHub reposit
 Before execution, present a concise approval summary:
 
 - GitHub owner/account and repository name.
-- Public/private visibility.
+- Public/private visibility (with `LICENSE` presence and dependency/asset license check status if `public`).
 - Branch to publish.
 - Whether a new repository will be created or an existing remote used.
+- Full Git history secret scan and PII/local-path scrub status.
 - Exact local commit(s) and file scope to be pushed.
 
 Only after explicit approval:
@@ -56,7 +61,7 @@ If the user approves publishing an initial GitHub Release (e.g., `v1.0.0`), crea
 
 ## Stop conditions
 
-Stop and report `BLOCKED` if credentials are unavailable, repo ownership is ambiguous, secret exposure is unresolved, histories diverge unexpectedly, remote content would be overwritten, or the publish set contains unexplained user changes.
+Stop and report `BLOCKED` if credentials are unavailable, repo ownership is ambiguous, full-history secret exposure or PII/local-path leaks are unresolved, a `public` release lacks a valid `LICENSE`/compatibility check or explicit `public` approval, histories diverge unexpectedly, remote content would be overwritten, or the publish set contains unexplained user changes.
 
 ## Required report
 

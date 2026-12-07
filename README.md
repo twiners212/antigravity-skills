@@ -9,8 +9,9 @@ A curated collection of production-grade Agent Skills for [Google Antigravity](h
 | Skill | Description | Primary Invocations |
 |---|---|---|
 | **[`github-portfolio-release`](skills/github-portfolio-release)** | Plans and executes a safe, professional release workflow for software portfolio projects: pre-push audit, cleanup, validation, GitHub publishing, Vercel deployment, and portfolio optimization. | `/github-portfolio-release`<br>`/github-portfolio-release audit`<br>`/github-portfolio-release full-pipeline` |
+| **[`github-verified-pr-update`](skills/github-verified-pr-update)** | Safely ships ongoing repository updates to GitHub via an isolated update branch and Pull Request with pre-push verification, SHA-pinned CI monitoring, safe merge gating, local `main` sync, and optional post-deploy smoke checks. | `/github-verified-pr-update`<br>Ask agent to push updates, open a PR, or merge after CI passes |
 | **[`infrastructure-reliability-review`](skills/infrastructure-reliability-review)** | Acts as a Senior SRE & Platform Engineer to audit architecture, compute limits, database capacity, CI/CD resilience, failure scenarios, and performance bottlenecks. | `/infrastructure-reliability-review` |
-| **[`read-markdown-docs`](skills/read-markdown-docs)** | Strictly read-only documentation reader and analyzer. Scans and synthesizes all `.md` files in a project folder to build complete architecture and requirements context. | Ask agent to scan/read docs folder |
+| **[`read-markdown-docs`](skills/read-markdown-docs)** | Strictly read-only documentation reader and analyzer. Scans and synthesizes `.md` files in a project folder to build complete architecture and requirements context. | `/read-markdown-docs`<br>Ask agent to scan/read docs folder |
 | **[`software-quality-pipeline`](skills/software-quality-pipeline)** | Phased 5-stage software quality lifecycle: (1) Codebase Audit, (2) Systematic Testing, (3) Root-cause Debugging, (4) Regression Testing, and (5) Final Verification. | `/software-quality-pipeline`<br>`/software-quality-pipeline audit`<br>`/software-quality-pipeline full-pipeline` |
 
 ---
@@ -63,6 +64,16 @@ All skills in this repository follow strict Agentic safety standards:
 
 ---
 
+## ✅ Repository Validation
+
+A CI check ([`validate-skills.yml`](.github/workflows/validate-skills.yml)) validates all skills on pull requests and pushes to `main`. You can run the same check locally:
+
+```bash
+python .github/scripts/validate_skills.py
+```
+
+---
+
 ## 📄 License
 
-MIT License. See individual skill files for additional attribution and details.
+This repository is licensed under the [MIT License](LICENSE). See individual skill files for additional attribution and details.

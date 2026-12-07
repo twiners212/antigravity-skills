@@ -9,6 +9,16 @@ Act as a pragmatic release engineer and portfolio reviewer. Prepare a project fo
 
 This skill is stack-aware. First identify the actual framework, package manager, hosting constraints, repository conventions, and available tools. Do not assume every project is JavaScript, Next.js, or deployable to Vercel.
 
+## When to use / When NOT to use
+
+**When to use:**
+- First-time public portfolio preparation: pre-push repository audit, hygiene cleanup, documentation/architecture organization, license & history checks, initial GitHub publishing/visibility setup, initial Vercel launch, and portfolio presentation review.
+
+**When NOT to use:**
+- Ongoing code updates to an **already-published** repository via update branches, Pull Requests, SHA-pinned CI monitoring, merge gating, and local `main` sync — use `github-verified-pr-update`.
+- Deep application debugging, root-cause bug fixing, or standalone regression testing — use `software-quality-pipeline`.
+- Preventive production infrastructure, pipeline, or capacity reliability reviews — use `infrastructure-reliability-review`.
+
 ## Choose the execution mode
 
 Run only the phase the user requested unless they explicitly ask for the full pipeline.
@@ -46,7 +56,16 @@ Use `references/report-templates.md` for consistent reports. Read only the refer
 
 **Scoped local changes** may be made when the user requested the relevant phase or explicitly authorized the full pipeline. Keep changes narrow, preserve unrelated work, and report every changed, created, or removed file. Before deleting project files, moving source files, rewriting configuration, or changing tracked-file history, explain the exact proposed change and obtain approval. Do not silently “clean up” user content.
 
-**External or high-impact actions always require a clear approval immediately before execution**, even during a full pipeline: creating a remote repository, choosing public/private visibility, changing repository settings, committing when the selected content may include pre-existing user changes, pushing, force-pushing, changing Git history, configuring production environment variables, linking a production project, deploying to production, changing domains/DNS, or publishing a release. Present the target, visibility/environment, branch, and exact action first. A general request to prepare a project is not permission to publish it.
+**External or high-impact actions always require a clear approval immediately before execution**, even during a full pipeline: creating a remote repository, choosing or changing `public`/`private` visibility (must pass the Visibility & License Gate first), changing repository settings, committing when the selected content may include pre-existing user changes, pushing, force-pushing, changing Git history, configuring production environment variables, linking a production project, deploying to production (`--prod`, only after preview validation), changing domains/DNS, or publishing a release. Present the target, visibility/environment, branch, and exact action first. A general request to prepare a project is not permission to publish it.
+
+**Visibility & License Gate (required before any `public` repo creation or visibility switch):**
+- Verify a valid `LICENSE` file exists (matching manifest/README claims; never auto-add a license without the owner's choice).
+- Verify dependency and third-party asset license compatibility has been checked.
+- Obtain explicit user confirmation specifically approving `public` visibility.
+
+**Preview-First & Ownership Check (required for Vercel deployment):**
+- Verify Vercel account/org/team and project ownership (`vercel whoami`, `.vercel/project.json`) before linking or deploying.
+- Deploy and validate a **Preview** deployment before running any `--prod` production deployment.
 
 Never use `git reset --hard`, `git clean -fdx`, force-push, broad recursive deletion, or history rewriting as routine cleanup. Never overwrite an existing remote or change repository visibility without approval. If an action is blocked, stop at the safe boundary and provide the exact next step.
 
@@ -54,7 +73,8 @@ Never use `git reset --hard`, `git clean -fdx`, force-push, broad recursive dele
 
 - Never print, quote, copy into reports, or transmit secret values. This includes API keys, tokens, private keys, passwords, cookies, database URLs, service-role keys, and `.env` values.
 - Inspect secret-bearing files in a redacted manner. Prefer an available secret scanner; otherwise inspect filenames, tracked status, and matches without echoing matched values.
-- Check both the current working tree and Git history when preparing a public repository. A secret previously committed remains exposed even after deleting the file. Recommend immediate rotation/revocation; history cleanup is a separate high-impact action requiring approval.
+- **Git History Secret Scan:** Scan **full Git commit history** (not only the current working tree) for secrets, keys, certificates, or tokens before any public push. A secret previously committed remains exposed even after deleting the file. Recommend immediate rotation/revocation; history cleanup is a separate high-impact action requiring approval.
+- **PII & Local Path Scrubbing:** Scan docs, code, comments, config/fixtures, and screenshots (visible UI, filenames, and metadata) for local filesystem paths (`C:\Users\...`, `/Users/...`, `/home/...`), personal emails, internal/private URLs, or real user/PII data, and scrub or sanitize them before publishing.
 - `.env.example` may contain discovered variable names and clearly marked placeholders only. Never copy real values from `.env`, CI settings, or deployment settings.
 - Reports may include variable names and whether they appear configured, but never values.
 
@@ -106,4 +126,4 @@ A phase is complete only when its report states:
 - **Actionable gaps & accepted limitations:** concrete fixable issues vs. confirmed external/scope boundaries.
 - **Handoff:** the next recommended phase or the reason to stop.
 
-For final review, provide evidence-based category scores using the rubric in `10-professional-review.md`. Scores are directional assessments, not objective industry certification.
+For final review, provide evidence-based category scores using the rubric in `references/10-professional-review.md`. Scores are directional assessments, not objective industry certification.

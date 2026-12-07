@@ -21,12 +21,14 @@ Prioritize using severity, security/data-integrity implications, user impact, li
 
 For each actionable finding:
 
-1. Reproduce it when practical and capture a reliable baseline.
+1. **Reproduce first (mandatory gate):** Write a failing test or capture a minimal deterministic reproduction before editing production code. Do not apply speculative fixes without a baseline reproduction.
 2. Trace the relevant path across frontend, API, middleware, domain logic, database, queues, and integrations as applicable.
 3. Inspect inputs, outputs, state transitions, asynchronous behavior, logs, exceptions, and relevant configuration.
 4. Determine the underlying cause rather than patching only the visible symptom.
 5. Check whether multiple findings share one root cause and whether one fix can safely address them.
 6. Identify callers, contracts, data formats, and dependent behavior that may be affected.
+
+**Anti-loop threshold:** Cap fix-and-verify cycles at **3 iterations per finding**. If 3 targeted attempts fail to resolve the issue, stop editing that finding, record what was attempted and observed, and escalate or rethink the root cause with the user.
 
 Do not modify code merely to remove a warning, silence an error, or make a test pass. A test expectation can be wrong; verify it against documented or established behavior.
 
@@ -66,7 +68,7 @@ If a fix fails verification, investigate further. If verification is blocked, la
 
 ## 6. Safety and scope
 
-- Modify code only for verified bugs and directly necessary tests.
+- Modify code only for verified bugs and directly necessary tests (forbid out-of-scope refactoring or unrelated cleanups).
 - Do not redesign features, refactor unrelated modules, or expand scope.
 - Do not silently revert user changes or overwrite unrelated modifications.
 - Do not delete data, reset databases, or perform destructive operations against production services.

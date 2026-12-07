@@ -130,7 +130,7 @@ Code coverage percentages are supporting evidence only, not proof of correctness
 - Do not modify production source code, schemas, migrations, dependencies, or application configuration to work around failures.
 - Do not weaken assertions, delete failing tests, suppress errors, or change expected results just to obtain green tests.
 - Do not reset databases, delete user data, or run production write operations.
-- Use isolated test data and local/test environments where possible.
+- **Side-effect & test isolation guard:** Never allow tests to hit paid external APIs (LLM, payment, email/SMS providers) or non-test/production databases; verify `DATABASE_URL` / endpoint hostnames point to isolated mocks, sandboxes, or safe local test instances before running DB-touching or integration tests.
 - Do not expose secrets in logs or reports.
 - If credentials, services, or infrastructure are unavailable, document the limitation rather than inventing a result.
 

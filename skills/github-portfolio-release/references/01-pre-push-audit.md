@@ -22,18 +22,19 @@ Establish an evidence-based snapshot of the project before cleanup or publishing
 Look for:
 
 - Tracked `.env` or other secret-bearing files; private keys, certificates, tokens, credentials, database dumps, personal data, local databases, and machine-specific configuration.
+- **PII & local path leaks:** scan docs, source code, comments, config/fixtures/seeds, and screenshots (visible UI, filenames, and image metadata) for local machine paths (`C:\Users\...`, `/Users/...`, `/home/...`), personal emails, phone numbers, internal/staging URLs, or real user/customer PII data.
 - Build output, caches, dependency directories, logs, editor/OS noise, temporary files, test artifacts, coverage reports, and large assets.
 - Missing or overly broad ignore rules, accidentally ignored source files, duplicate assets, dead-looking files, and inconsistent naming.
-- Missing project essentials: README, license decision, `.env.example`, contribution notes, architecture overview, screenshots/demo link, and deployment instructions.
+- Missing project essentials and license compatibility: README, valid `LICENSE` file (and dependency/third-party asset license compatibility for public release), `.env.example`, contribution notes, architecture overview, screenshots/demo link, and deployment instructions.
 - Unclear distinction between source files, generated files, local data, and public assets.
 
-### C. Assess secret exposure carefully
+### C. Assess secret exposure carefully (working tree & full Git history)
 
-1. Check tracked paths and patterns that may contain credentials.
-2. Use an available secret scanner (for example, an already installed `gitleaks` or equivalent) if appropriate. Do not install a new scanner without authorization.
-3. Check Git history for previously committed sensitive files or likely secret patterns where feasible. Avoid commands that print raw secret values. Capture redacted file/path and commit references only.
+1. Check tracked and untracked paths and patterns that may contain credentials.
+2. Prefer an available secret scanner across **full Git commit history** as well as the working tree (for example, an already installed `gitleaks git --redact` or `trufflehog`) when available. Do not install a new scanner without authorization.
+3. Even without a dedicated scanner, run a **Git History Secret Scan** across all commits (`git log --all --full-history --stat` for `.env*`, `*.pem`, `*.key`, `id_rsa*`, `credentials*`, and redacted pattern searches) so previously committed sensitive files or secret patterns are caught before public push. Never run commands that print raw secret values; capture redacted file/path and commit references only.
 4. Do not assume `.gitignore` protects files already tracked or committed.
-5. If a real secret may have been exposed, mark it as urgent and recommend revoke/rotate first. Removing it from the current tree does not make the old value safe.
+5. If a real secret may have been exposed in the working tree or Git history, mark it as urgent (`CRITICAL`) and recommend revoke/rotate first. Removing it from the current tree does not make the old commit safe.
 
 ### D. Baseline checks
 
