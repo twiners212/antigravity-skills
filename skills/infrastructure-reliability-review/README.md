@@ -1,20 +1,33 @@
 # Infrastructure Reliability Review
 
-An Antigravity skill for evidence-based infrastructure, CI/CD, reliability, bottleneck, and pre-incident risk reviews.
+An Antigravity skill for evidence-based infrastructure, CI/CD, reliability, FinOps/quota-explosion, backup/migration safety, bottleneck, and pre-incident risk reviews.
+
+## Contents
+
+```text
+infrastructure-reliability-review/
+├── SKILL.md
+├── README.md
+└── references/
+    ├── phase-1-2-discovery-architecture.md
+    ├── phase-3-4-infra-cicd.md
+    ├── phase-5-6-bottlenecks-failures.md
+    └── phase-7-8-validation-prioritization.md
+```
 
 ## Install in one workspace
 
-Copy this folder into your project's:
+Copy this entire folder into your project's:
 
 ```text
 <project-root>/.agents/skills/infrastructure-reliability-review/
 ```
 
-The required file is `SKILL.md`.
+Keep `SKILL.md` and the `references/` folder intact; `SKILL.md` uses progressive disclosure to load phase checklists from `references/`.
 
 ## Install globally
 
-Copy this folder into:
+Copy this entire folder into:
 
 ```text
 ~/.gemini/config/skills/infrastructure-reliability-review/

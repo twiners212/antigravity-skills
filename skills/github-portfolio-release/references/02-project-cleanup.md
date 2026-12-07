@@ -14,7 +14,7 @@ Use Phase 1 findings. For every proposed change, identify the path, why it is un
 
 - Safe ignore candidates: machine-specific editor files, OS noise, logs, temporary output, and framework caches.
 - Generated artifacts: build output, test/coverage output, generated bundles, and caches. Verify they are not source inputs or intentionally committed assets.
-- Sensitive/private files: `.env*` containing real values, credentials, local databases, backups, and personal data.
+- Sensitive/private files & PII leaks: `.env*` containing real values, credentials, local databases, backups, personal data, and docs/code/comments/fixtures/screenshots containing local paths (`C:\Users\...`, `/Users/...`, `/home/...`), personal emails, internal URLs, or real user PII.
 - Potentially removable content: duplicates, abandoned files, old screenshots, unused assets, or obsolete docs. These require stronger evidence and explicit approval before deletion.
 
 ### B. Update ignore rules conservatively
@@ -43,7 +43,7 @@ Use Phase 1 findings. For every proposed change, identify the path, why it is un
 
 ### E. Validate cleanup
 
-Inspect `git status`, diff, ignore behavior, and staged state. Confirm required source/config/assets remain visible to Git. Ensure no secret values entered `.env.example` or documentation. Run quick non-destructive checks appropriate to the changes.
+Inspect `git status`, diff, ignore behavior, and staged state. Confirm required source/config/assets remain visible to Git. Ensure no secret values, local filesystem paths, personal emails, internal URLs, or real user PII remain in `.env.example`, docs, code comments, fixtures, or screenshots. Run quick non-destructive checks appropriate to the changes.
 
 ## Required report
 

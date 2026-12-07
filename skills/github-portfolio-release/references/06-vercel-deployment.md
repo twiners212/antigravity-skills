@@ -10,9 +10,9 @@ Deploy the confirmed GitHub project to Vercel when compatible, then verify the a
 
 1. Verify the project framework/runtime is supported by the chosen Vercel configuration. Do not assume every backend, Rust service, worker, database, or long-running process can run directly on Vercel.
 2. Inspect the build command, output settings, root directory, Node/runtime version, monorepo root, install command, and deployment configuration.
-3. Check whether the project is already linked to a Vercel team/project. Do not link it to a different account/team or create a duplicate project without approval.
-4. Check available `vercel` CLI/browser/MCP capability and authentication status without exposing credentials. If unavailable, provide exact dashboard steps and mark the action `BLOCKED`; do not claim deployment.
-5. Confirm target GitHub repository/branch and deployment environment (preview vs production).
+3. **Vercel Org/Team & Project Ownership Check:** verify the active Vercel account/org/team (`vercel whoami`, `vercel project ls`) and inspect any existing `.vercel/project.json` link before linking or deploying. Confirm the target org/team and project belong to the intended owner; never link to a different account/team or overwrite/create a duplicate project without explicit approval. After running `vercel link`, inspect `git diff .gitignore` so unexpected `.env*` edits are reviewed.
+4. Check available `vercel` CLI/browser/MCP capability and authentication status without exposing credentials. On Windows PowerShell 5.1, avoid POSIX `&&` chaining and check `$LASTEXITCODE` between commands. If CLI/auth is unavailable, provide exact dashboard steps and mark the action `BLOCKED`; do not claim deployment.
+5. Confirm target GitHub repository/branch and **preview-first** deployment plan (validate a Preview deployment before any `--prod` production deployment).
 
 ## B. Prepare environment configuration
 
@@ -27,22 +27,22 @@ Deploy the confirmed GitHub project to Vercel when compatible, then verify the a
 Before linking or deploying, show:
 
 - GitHub repo and branch.
-- Vercel team/project target (or proposed new project).
+- Verified Vercel account/org/team and project ownership target (or proposed new project).
 - Framework/root/build/output settings to be applied.
 - Environment variable names that appear required and whether they are present/missing (never their values).
-- Deployment target: Preview or Production.
+- Deployment target: **Preview first** (required before `--prod`), or **Production** (only after preview validation passes).
 - Domain/alias changes, if any.
 
 Wait for explicit approval for the specific external action. Do not interpret “make it deployable” as permission to deploy to production.
 
-## D. Deploy and inspect
+## D. Deploy and inspect (Preview-First)
 
 After approval and when tools permit:
 
-1. Link/import the confirmed repository/project.
+1. Link/import the confirmed repository/project after confirming org/team ownership.
 2. Configure only required build settings and approved environment variable names/values through secure tooling.
-3. Deploy to the approved target.
-4. Capture the deployment URL, deployment ID/status, deployed commit, target environment, and timestamp when available.
+3. **Preview-First Validation Gate:** deploy to a **Preview** target first (`vercel` without `--prod`), capture the preview URL/deployment ID/status and deployed commit, and run steps 5–7 below against the preview URL. Confirm preview health and obtain explicit production approval **before** running `--prod` (`vercel --prod`).
+4. Capture the deployment URL, deployment ID/status, deployed commit, target environment (`preview` or `production`), and timestamp when available.
 5. Open the actual deployed URL in a browser if available. Check HTTP response, primary routes, navigation, image/font/static assets, console/runtime errors, authentication/data connections where feasible, and responsive behavior.
 6. Exercise important user flows where safe test accounts/data exist. Do not use destructive actions against production data.
 7. Compare the deployed commit to the intended GitHub commit. A successful Vercel “Ready” state alone is insufficient evidence of application health.
